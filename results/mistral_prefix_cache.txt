@@ -1,0 +1,20 @@
+NOTE: captured from the console (first 20 lines of the run). This run priced cached tokens at an
+assumed $0.05/1M. The AWS price list has no cache-read rate for Mistral, so at the real rate
+($0.50/1M, no discount) this run costs about $0.0335, the same as the no-cache baseline.
+
+=== WITH prompt cache (prefix cache only) | model=mistral.mistral-large-3-675b-instruct | region=us-east-1 ===
+pricing $/1M: input 0.5  cached-input 0.05 (assumed)  output 1.5
+static prefix fingerprint: d8354a4e96095d52
+
+ # rnd  Q source           in_tok  cached out_tok   in_cost$  out_cost$     total$   sec
+----------------------------------------------------------------------------------------
+ 1   1  1 model              7996       0      52   0.003998   0.000078   0.004076   4.0
+ 2   1  2 model+prefix       7998    7936     300   0.000428   0.000450   0.000878   6.8
+ 3   1  3 model+prefix       7995    7936      94   0.000426   0.000141   0.000567   1.1
+ 4   1  4 model+prefix       7996    7936      42   0.000427   0.000063   0.000490   1.1
+ 5   2  1 model              7996       0      53   0.003998   0.000079   0.004077   1.1
+ 6   2  2 model+prefix       7998    7936     300   0.000428   0.000450   0.000878   6.9
+ 7   2  3 model              7995       0      95   0.003998   0.000142   0.004140   1.4
+ 8   2  4 model              7996       0      43   0.003998   0.000064   0.004063   1.0
+----------------------------------------------------------------------------------------
+TOTAL                      63970   31744     979   0.017700   0.001469   0.019169

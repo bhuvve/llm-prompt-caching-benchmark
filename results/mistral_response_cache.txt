@@ -1,0 +1,45 @@
+NOTE: the header shows an earlier assumed cache-read rate of $0.05/1M for Mistral. No prompt-cache hits occurred in this run, so its totals are unaffected.
+
+=== WITH prompt cache (prefix cache + response cache) | model=mistral.mistral-large-3-675b-instruct | region=us-east-1 ===
+pricing $/1M: input 0.5  cached-input 0.05 (assumed)  output 1.5
+static prefix fingerprint: d8354a4e96095d52
+
+ # rnd  Q source           in_tok  cached out_tok   in_cost$  out_cost$     total$   sec
+----------------------------------------------------------------------------------------
+ 1   1  1 model              7996       0      50   0.003998   0.000075   0.004073   2.1
+ 2   1  2 model              7998       0     300   0.003999   0.000450   0.004449   1.8
+ 3   1  3 model              7995       0     101   0.003998   0.000151   0.004149   1.8
+ 4   1  4 model              7996       0      58   0.003998   0.000087   0.004085   2.1
+ 5   2  1 response-cache        0       0       0   0.000000   0.000000   0.000000   0.0
+ 6   2  2 response-cache        0       0       0   0.000000   0.000000   0.000000   0.0
+ 7   2  3 response-cache        0       0       0   0.000000   0.000000   0.000000   0.0
+ 8   2  4 response-cache        0       0       0   0.000000   0.000000   0.000000   0.0
+----------------------------------------------------------------------------------------
+TOTAL                      31985       0     509   0.015992   0.000764   0.016756
+
+TOTAL COST WITH CACHE: $0.016756
+
+requests                     : 8
+response-cache hits          : 4
+input tokens billed          : 31985
+  of which prefix-cached     : 0 (0.0%)
+output tokens                : 509
+tokens avoided (resp. cache) : 31985 in / 509 out
+cost $0.0168 vs $0.0335 uncached (saved $0.0168)
+
+Answers (round 1):
+  Q1: The unit price of **SKU AC-1007 (Low-Profile Pump 80)** is **$827.97**, and the stock level is **633** (Columbus-OH warehouse).
+  Q2: To find the warehouse with the most units of 'Hydraulics' category parts, sum the stock for each warehouse:
+
+- **Dallas-TX**: 159 (AC-1004) + 284 (AC-1009) + 738 (AC-1020) + 69 (AC-1032) + 36 (AC-1060) + 417 (AC-1155) + 217 (AC-1201) = **1,910**
+- **Reno-NV**: 233 (AC-1008) + 156 (AC-1018) + 269 (AC-1022) + 70 (AC-1170) + 590 (AC-1071) + 825 (AC-1072) + 223 (AC-1104) + 707 (AC-1107) = **3,073**
+- **Columbus-OH**: 0 (AC-1024 is out of stock) + 359 (AC-1068) + 182 (AC-1069) + 92 (AC-1
+  Q3: Here are the three most expensive items in the **Electrical** category:
+
+1. **AC-1056** – Industrial Coupler 87 – **$944.58**
+2. **AC-1091** – Stainless Bracket 98 – **$929.91**
+3. **AC-1118** – Quick-Release Fitting 20 – **$947.81**
+  Q4: For opened electrical items:
+- Returnable within **14 days** **only if defective**.
+- **No restocking fee** applies if defective.
+- Non-defective opened electrical items are **not returnable**. (See Returns and Refunds Policy, point 3.)

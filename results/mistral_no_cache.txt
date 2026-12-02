@@ -1,0 +1,38 @@
+=== WITHOUT prompt cache | model=mistral.mistral-large-3-675b-instruct | region=us-east-1 ===
+pricing $/1M: input 0.5  output 1.5
+
+ # rnd  Q source           in_tok  cached out_tok   in_cost$  out_cost$     total$   sec
+----------------------------------------------------------------------------------------
+ 1   1  1 model              8049       0      51   0.004025   0.000077   0.004101   2.9
+ 2   1  2 model              8053       0      99   0.004026   0.000149   0.004175   1.4
+ 3   1  3 model              8049       0      94   0.004025   0.000141   0.004165   1.1
+ 4   1  4 model              8051       0      46   0.004026   0.000069   0.004095   0.9
+ 5   2  1 model              8051       0      53   0.004026   0.000079   0.004105   0.9
+ 6   2  2 model              8053       0      80   0.004026   0.000120   0.004147   1.1
+ 7   2  3 model              8052       0      95   0.004026   0.000142   0.004169   1.1
+ 8   2  4 model              8052       0      39   0.004026   0.000058   0.004085   1.3
+----------------------------------------------------------------------------------------
+TOTAL                      64410       0     557   0.032205   0.000835   0.033041
+
+TOTAL COST WITHOUT CACHE: $0.033041
+
+Answers (round 1):
+  Q1: The **Low-Profile Pump 80** (SKU AC-1007) has:
+- **Unit price:** $827.97
+- **Stock:** 633 (Columbus-OH warehouse).
+  Q2: The **Columbus-OH** warehouse holds the most units of **Hydraulics** category parts, with a total of **3,901** units.
+
+Breakdown by warehouse:
+- Columbus-OH: 2,330 (sum of individual Hydraulics stock)
+- Reno-NV: 3,890
+- Dallas-TX: 1,806
+- Atlanta-GA: 3,901 (highest)
+  Q3: Here are the three most expensive items in the **Electrical** category:
+
+- **AC-1056** Industrial Coupler 87 – **$944.58**
+- **AC-1187** Quick-Release Switch 44 – **$340.81**
+- **AC-1091** Stainless Bracket 98 – **$929.91**
+  Q4: For opened electrical items:
+- Returnable within **14 days** **only if defective**.
+- **No restocking fee** applies for defective returns.
+- Non-defective opened electrical items are **not returnable**.

@@ -1,0 +1,34 @@
+=== WITHOUT cache (baseline) | model=claude-opus-5-5 ===
+$/1M: input 4.0  cache-write 5.0  cache-read 0.2  output 20.0
+
+ # rnd  Q  new_in c_write  c_read    out     cost$ no-cache$   sec
+------------------------------------------------------------------
+ 1   1  1    9982       0       0    107   0.04207   0.04207   1.8
+ 2   1  2    9992       0       0   1100   0.06197   0.06197   8.3
+ 3   1  3    9985       0       0    559   0.05112   0.05112   4.2
+ 4   1  4    9986       0       0    140   0.04274   0.04274   1.8
+ 5   2  1    9982       0       0    105   0.04203   0.04203   1.7
+ 6   2  2    9992       0       0   1086   0.06169   0.06169   8.3
+ 7   2  3    9985       0       0    562   0.05118   0.05118   4.4
+ 8   2  4    9986       0       0     79   0.04152   0.04152   1.5
+------------------------------------------------------------------
+TOTAL       79890       0       0   3738   0.39432   0.39432
+
+TOTAL COST: $0.39432   (same calls priced with no cache: $0.39432)
+
+Answers (round 1):
+  Q1: SKU AC-1007 (Low-Profile Pump 80) is priced at **$827.97** per unit, with **633 units** in stock at the Columbus-OH warehouse.
+  Q2: **Reno-NV** holds the most Hydraulics units: **6,388** across 15 SKUs.
+
+For comparison:
+- Atlanta-GA: 6,032
+- Dallas-TX: 2,793
+- Columbus-OH: 1,826
+  Q3: The three most expensive Electrical items are:
+
+1. **AC-1118 Quick-Release Fitting 20**: $947.81
+2. **AC-1056 Industrial Coupler 87**: $944.58
+3. **AC-1029 Quick-Release Connector 98**: $938.47
+  Q4: Opened electrical items can be returned **within 14 days only if they are defective**, and those returns carry **no restocking fee**. Non-defective opened electrical items are **not returnable**.
+
+Refunds go to your original payment method within 5 business days of inspection.
